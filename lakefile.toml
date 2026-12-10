@@ -1,0 +1,6 @@
+name = "tetrahedralSkewBraces"
+version = "0.1.0"
+defaultTargets = ["TetrahedralSkewBraces"]
+
+[[lean_lib]]
+name = "TetrahedralSkewBraces"

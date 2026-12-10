@@ -1,0 +1,186 @@
+import TetrahedralSkewBraces.SpinorNOF
+
+/-!
+# Kernel Axiom Audit — Pillar 3: SpinorNOF
+
+Every audited theorem must depend ONLY on standard Lean 4 axioms
+(`propext`, `Quot.sound`) — zero `sorryAx`, zero custom `axiom`,
+zero `Classical.choice`, zero `Lean.ofReduceBool` (`native_decide`).
+-/
+
+open TetrahedralSkewBraces
+
+-- Module 8: SpinorSuperAlgebra.lean
+#print axioms SpinorSuperAlgebra.spinor_satisfies_TE
+#print axioms SpinorSuperAlgebra.spinor_isTetrahedronCocycle
+#print axioms SpinorSuperAlgebra.openMovie_boundary_anomaly
+#print axioms SpinorSuperAlgebra.closedLoop_weight_conj_invariant
+#print axioms SpinorSuperAlgebra.Utw_one
+#print axioms SpinorSuperAlgebra.Utw_mul
+#print axioms SpinorSuperAlgebra.transferOp_intertwines_Utw
+#print axioms SpinorSuperAlgebra.hadamard_bos_bos
+#print axioms SpinorSuperAlgebra.hadamard_bos_spin
+#print axioms SpinorSuperAlgebra.hadamard_spin_bos
+#print axioms SpinorSuperAlgebra.hadamard_spin_spin
+#print axioms SpinorSuperAlgebra.mixed_hadamard_spinor_linear
+#print axioms SpinorSuperAlgebra.spinorial_vanishes_at_obstructed
+#print axioms SpinorSuperAlgebra.bosonic_and_spinorial_zero_at_obstructed
+#print axioms SpinorSuperAlgebra.dag_soundness_grading
+#print axioms SpinorSuperAlgebra.dag_bosonic_only_never_spinorial
+#print axioms SpinorSuperAlgebra.dag_odd_spin_backbone
+#print axioms SpinorSuperAlgebra.dag_spinor_vanishes_on_obstructed
+#print axioms SpinorSuperAlgebra.nof_factorizable_iff_D3_zero
+#print axioms SpinorSuperAlgebra.abelian_braid_nof_factorizable
+#print axioms SpinorSuperAlgebra.cauchy_schwarz_fin
+#print axioms SpinorSuperAlgebra.D3_nonzero_implies_cubeNormSum_lt
+#print axioms SpinorSuperAlgebra.nof_cylinder_cauchy_schwarz_gowers
+#print axioms SpinorSuperAlgebra.cubeNormSum_tensor
+#print axioms SpinorSuperAlgebra.cubeNormSum_tensorPow3
+#print axioms SpinorSuperAlgebra.nof_decomp_exp_lower_bound
+
+-- Module 9: A5SpinorWitnesses.lean
+#print axioms A5SpinorWitnesses.Mat2F5.trace_zero_iff_sq_neg_one
+#print axioms A5SpinorWitnesses.A5.a5_isTetrahedronCocycle
+#print axioms A5SpinorWitnesses.A5.a5_openMovie_boundary_anomaly
+#print axioms A5SpinorWitnesses.allA5_nodup
+#print axioms A5SpinorWitnesses.allA5_complete
+#print axioms A5SpinorWitnesses.listC12a_all_conj_gen
+#print axioms A5SpinorWitnesses.listC20_all_trace_1_or_4
+#print axioms A5SpinorWitnesses.a5_C15_all_obstructed
+#print axioms A5SpinorWitnesses.a5_C15_dag_spinor_vanishes
+#print axioms A5SpinorWitnesses.a5_V4_tuple_obstructed_of_mixed_parity
+#print axioms A5SpinorWitnesses.a5_V4_obstructed_dag_vanishes
+#print axioms A5SpinorWitnesses.a5_V4_obstructed_count_universal
+#print axioms A5SpinorWitnesses.a5_three_movies_4d_orthogonal
+#print axioms A5SpinorWitnesses.a5_three_movies_full_classical_support
+#print axioms A5SpinorWitnesses.a5_no_boolean_interpolant_yet_4d_orthogonal
+#print axioms A5SpinorWitnesses.a5_borromean_spinor_unsat
+#print axioms A5SpinorWitnesses.q4Om_isQuandleCocycle
+#print axioms A5SpinorWitnesses.q4Om_not_coboundary
+#print axioms A5SpinorWitnesses.q4Braid_nof_factorizable
+#print axioms A5SpinorWitnesses.q4Braid_D3_zero
+#print axioms A5SpinorWitnesses.a5Braid_D3_witness
+#print axioms A5SpinorWitnesses.a5Braid_not_nof_factorizable
+#print axioms A5SpinorWitnesses.a5Braid_cubeNormSum_lt
+#print axioms A5SpinorWitnesses.a5Braid_exp_nof_lower_bound
+#print axioms A5SpinorWitnesses.solvable_Q4_vs_nonsolvable_A5_phase_transition
+
+-- Module 10: HigherSpinorNOF.lean
+#print axioms HigherSpinorNOF.nofk_factorizable_iff_DK_zero
+#print axioms HigherSpinorNOF.DK_eq_false_of_two_coords
+#print axioms HigherSpinorNOF.cubeNormSumK_bool_eq_DK
+#print axioms HigherSpinorNOF.DK_nonzero_implies_cubeNormSumK_lt
+#print axioms HigherSpinorNOF.pow2_sumFin_le
+#print axioms HigherSpinorNOF.nofk_cylinder_cauchy_schwarz_gowers
+#print axioms HigherSpinorNOF.cubeNormSumK_tensor
+#print axioms HigherSpinorNOF.cubeNormSumK_tensorPow
+#print axioms HigherSpinorNOF.nofk_decomp_exp_lower_bound
+#print axioms HigherSpinorNOF.braid_swap_quadruple_DK_universal
+#print axioms HigherSpinorNOF.braid_swap_quadruple_not_nofk
+#print axioms HigherSpinorNOF.sweepFrom_eq_om_grpProd
+#print axioms HigherSpinorNOF.sweep_braid_relation_DK_universal
+#print axioms HigherSpinorNOF.abelian_sweep_DK_zero
+
+-- Module 11: HigherA5Witnesses.lean
+#print axioms HigherA5Witnesses.q4Conj_bit0
+#print axioms HigherA5Witnesses.q4Conj_bit1
+#print axioms HigherA5Witnesses.q4Om_eq_deg2
+#print axioms HigherA5Witnesses.q4BraidK_all_k_DK_zero
+#print axioms HigherA5Witnesses.q4BraidK_all_k_collapse
+#print axioms HigherA5Witnesses.q4Braid4_nof4_factorizable
+#print axioms HigherA5Witnesses.a5BraidK_all_k_DK_witness
+#print axioms HigherA5Witnesses.a5BraidK_all_k_not_nofk
+#print axioms HigherA5Witnesses.a5BraidK_all_k_cubeNormSum_lt
+#print axioms HigherA5Witnesses.a5BraidK_all_k_exp_nof_lower_bound
+#print axioms HigherA5Witnesses.a5Braid4_exp_nof4_lower_bound
+#print axioms HigherA5Witnesses.a5SweepK_all_k_DK_witness
+#print axioms HigherA5Witnesses.a5SweepK_all_k_not_nofk
+#print axioms HigherA5Witnesses.a5SweepK_all_k_exp_nof_lower_bound
+#print axioms HigherA5Witnesses.solvable_Q4_vs_nonsolvable_A5_all_k_phase_transition
+
+-- Module 12: SpinorGaugeNOF.lean (Non-Cauchy-Schwarz 4D Spinor-Gauge Obstruction & Parity-Locking)
+#print axioms SpinorGaugeNOF.sumFin_bij
+#print axioms SpinorGaugeNOF.puncturedObstructedAt_conj
+#print axioms SpinorGaugeNOF.allPuncturedObstructed_conj
+#print axioms SpinorGaugeNOF.globallyAnomalyActive_conj
+#print axioms SpinorGaugeNOF.abelian_trivial_conj_no_unobstructed_globally_active
+#print axioms SpinorGaugeNOF.gaugeNOFk_charge_conservation
+#print axioms SpinorGaugeNOF.gaugeNOFk_odd_k_total_charge_false
+#print axioms SpinorGaugeNOF.gaugeNOFk_odd_k_parity_lock
+#print axioms SpinorGaugeNOF.gaugeNOFk_even_k_pure_spinor_iff
+#print axioms SpinorGaugeNOF.gaugeNOFk_all_bosonic_isBosonic
+#print axioms SpinorGaugeNOF.gaugeNOFk_even_all_spinor_isSpinorial
+#print axioms SpinorGaugeNOF.gaugeNOFk_spinor_player_vanishes
+#print axioms SpinorGaugeNOF.gaugeNOFk_has_spinor_vanishes_on_orbit
+#print axioms SpinorGaugeNOF.gaugeNOFk_sum_invariant_at_punctured_obstructed
+#print axioms SpinorGaugeNOF.gaugeNOFk_sum_spinor_vanishes_universal
+#print axioms SpinorGaugeNOF.gaugeNOFk_sum_impossible_universal
+#print axioms SpinorGaugeNOF.gaugeNOFk_pure_spinor_sum_vanishes_universal
+#print axioms SpinorGaugeNOF.gaugeNOFk_pure_spinor_sum_impossible_universal
+#print axioms SpinorGaugeNOF.algDag_gaugeNOFk_vanishes
+#print axioms SpinorGaugeNOF.algDag_gaugeNOFk_impossibility
+#print axioms SpinorGaugeNOF.spinorOrbitState_isSpinorial
+#print axioms SpinorGaugeNOF.spinorOrbitState_self_eq_centralizer
+#print axioms SpinorGaugeNOF.spinorOrbitState_self_pos
+#print axioms SpinorGaugeNOF.nonCS_punctured_spinor_defect_exp_k
+#print axioms SpinorGaugeNOF.nonCS_scaled_spinor_defect_exp_k
+#print axioms SpinorGaugeNOF.nonCS_mixed_bosonic_spinorial_tradeoff
+#print axioms SpinorGaugeNOF.nonCS_mixed_single_spinor_player_tradeoff
+
+-- Module 13: A5NonCSWitnesses.lean (Explicit A5 All-k Non-Cauchy-Schwarz Landmarks)
+#print axioms A5NonCSWitnesses.a5Enum_a5Idx
+#print axioms A5NonCSWitnesses.a5Idx_a5Enum
+#print axioms A5NonCSWitnesses.a5_v4_orbit_state_eval_four
+#print axioms A5NonCSWitnesses.a5_v4_unobstructed_allPuncturedObstructed
+#print axioms A5NonCSWitnesses.a5_v4_odd_globallyAnomalyActive
+#print axioms A5NonCSWitnesses.k2NonCommPair_unobstructed
+#print axioms A5NonCSWitnesses.k2NonCommPair_allPuncturedObstructed
+#print axioms A5NonCSWitnesses.k2NonCommPair_globallyAnomalyActive
+#print axioms A5NonCSWitnesses.k2NonCommPair_orbit_state_eval_one
+#print axioms A5NonCSWitnesses.a5_all_odd_k_gaugeNOFk_impossible_universal
+#print axioms A5NonCSWitnesses.a5_odd_k_explicit_gaugeNOFk_impossible
+#print axioms A5NonCSWitnesses.a5_k2_gaugeNOFk_impossible
+#print axioms A5NonCSWitnesses.a5_all_even_k_pure_spinor_gaugeNOFk_impossible_universal
+#print axioms A5NonCSWitnesses.a5_all_odd_k_nonlinear_dag_gaugeNOFk_impossible_universal
+#print axioms A5NonCSWitnesses.a5_nonCS_exp_k_amplification_all_k
+#print axioms A5NonCSWitnesses.a5_nonCS_exp_2powk_half_defect_all_k
+#print axioms A5NonCSWitnesses.a5_nonCS_mixed_tradeoff_all_odd_k
+#print axioms A5NonCSWitnesses.abelian_vs_A5_nonCS_structural_separation
+
+-- Module 14: SpinorAverageNOF.lean (Average-Case, Sparsity & Symmetry-Free Reynolds-Fourier Non-CS Theory)
+#print axioms SpinorAverageNOF.amgm_nat_two
+#print axioms SpinorAverageNOF.amgm_nat_power_all
+#print axioms SpinorAverageNOF.amgm_nat_prod_le_sum_pow
+#print axioms SpinorAverageNOF.nonEquiv_player_reynolds_spinor_vanishes
+#print axioms SpinorAverageNOF.playerBosProj_ignores
+#print axioms SpinorAverageNOF.playerBosProj_isBosonic
+#print axioms SpinorAverageNOF.nonEquiv_player_canonical_decomp
+#print axioms SpinorAverageNOF.nonEquiv_bosShadow_anomalyDiff_vanishes
+#print axioms SpinorAverageNOF.spinorial_anomalyDiff_eq_two_mul
+#print axioms SpinorAverageNOF.cyl_amgm_lk_bound_at
+#print axioms SpinorAverageNOF.nonCS_avg_lk_defect_exp_k
+#print axioms SpinorAverageNOF.nonCS_avg_lk_mean_scaled_exp_k
+#print axioms SpinorAverageNOF.nonCS_avg_mixed_bosonic_spinorial_tradeoff
+#print axioms SpinorAverageNOF.nonCS_unbounded_sparsity_rank_lower_bound
+#print axioms SpinorAverageNOF.multiOrbitSpinorState_isSpinorial
+#print axioms SpinorAverageNOF.multiOrbitSpinorState_eval_at_base
+
+-- Module 15: A5AverageNonCSWitnesses.lean (Explicit A5 Global Multi-Orbit All-k Landmarks)
+#print axioms A5AverageNonCSWitnesses.v4ParityLists_lengths
+#print axioms A5AverageNonCSWitnesses.v4ParityLists_sound
+#print axioms A5AverageNonCSWitnesses.v4ParityLists_nodup
+#print axioms A5AverageNonCSWitnesses.cardU0_closed_form
+#print axioms A5AverageNonCSWitnesses.cardU0_pos
+#print axioms A5AverageNonCSWitnesses.listU0_nodup
+#print axioms A5AverageNonCSWitnesses.u0Tuple_inj
+#print axioms A5AverageNonCSWitnesses.a5_u0Vec_orbits_disjoint
+#print axioms A5AverageNonCSWitnesses.a5MultiOrbitState_isSpinorial
+#print axioms A5AverageNonCSWitnesses.a5MultiOrbitState_eval_four
+#print axioms A5AverageNonCSWitnesses.a5MultiOrbitState_total_mass
+#print axioms A5AverageNonCSWitnesses.a5_nonEquiv_reynolds_and_bosShadow_all_k
+#print axioms A5AverageNonCSWitnesses.a5_global_multi_orbit_avg_lk_exp_k_all_k
+#print axioms A5AverageNonCSWitnesses.a5_global_multi_orbit_avg_2powk_all_k
+#print axioms A5AverageNonCSWitnesses.a5_global_multi_orbit_unbounded_sparsity_exp_rank
+#print axioms A5AverageNonCSWitnesses.a5_global_multi_orbit_avg_mixed_tradeoff_all_odd_k
+#print axioms A5AverageNonCSWitnesses.a5_global_multi_orbit_dag_vanishes_all_orbits
+
