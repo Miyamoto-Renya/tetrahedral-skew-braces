@@ -1,6 +1,6 @@
 # Pillar 4: Wolfram Rule 30 환원 가능/불가능 경계, 단일-열 비주기성 & Arctic 행렬 이론
 
-> 대응 모듈: `TetrahedralSkewBraces/Rule30/` (4개 모듈: `Core`, `Boundary`, `Aperiodicity`, `Arctic` — 5,672줄, 공개 정리 103개 / 전체 194개, 감사 정리 100개)
+> 대응 모듈: `TetrahedralSkewBraces/Rule30/` (5개 모듈: `Core`, `Boundary`, `Aperiodicity`, `Arctic`, `Period2Frontier`)
 > 단독 빌드 & 감사: `lake build TetrahedralSkewBraces.Rule30 && lake env lean audit/AuditRule30.lean`
 
 ### 3.13 Wolfram Rule 30의 환원 가능($O(1)$ 지름길) 대 전칭 $\forall k \ge 2$ NOF / Gowers-$U^k$ 환원 불가능 경계 (`Rule30Boundary.lean`)
@@ -73,4 +73,19 @@
   2. **비자명 $3 \times 3$ Arctic 증인 (`rule30_3x3_arctic_witness_verified`, 0 공리)**: Max-Plus 잔여($X \otimes B \le C \iff X \le C / B$) 탐색으로 발견한 명시적 $3 \times 3$ Arctic 행렬 `(arcticM3, arcticL3, arcticR3)`(72개 스윕 행렬 성분 전부 유한 $\in [-3, 0]$, $M(0) \neq M(1)$)가 Rule 30의 Sweep 1 + Sweep 2 내부 16개 부등식을 모두 충족함을 커널에서 `decide`로 증명하여, 소거 No-Go(정리 47)와 1D 붕괴를 모두 정면 돌파한다.
   3. **보편 좌측 대각선 삼각 리셋 및 중앙 열 항등식**: 임의의 영이 아닌 좌측 유계 배치 `cfg`의 $d$-번째 좌측 대각선 $L_d(t) = \mathrm{evalCA}(t, L - t + d)$는 우측 셀들과 완전히 독립된 삼각 리셋 점화식 $L_{d+2}(t+1) = L_d(t) \oplus (L_{d+1}(t) \lor L_{d+2}(t))$을 만족하며, 모든 배치에 보편적인 법칙 $L_0 = 1, \; L_1 = 1, \; L_2 = 0, \; L_3(t+2)=L_3(t), \; L_4(t) = 1\;(t \ge 5)$, 모든 $d \in \mathbb{N}$에서의 구성적 주기 $2^d$ 궁극 주기성(0 `Classical.choice`), 그리고 Wolfram 단일-`1` 중앙 열의 정확한 주대각선 항등식 $\mathrm{r30}(t, 0) = L_t(t)$를 확립한다.
 - **정확한 증명 범위와 Wolfram 상금 문제 #1의 남은 미해결 경계 (정직한 진단)**:
-  3.14–3.15절을 합쳐, 단일-`1` 및 모든 영이 아닌 좌측 유계 Rule 30의 임의 열 $x$, 임의 전주기 $T_0$에서 (i) 주기-1 전체, (ii) 예리한 주기-8 양극단 `00000011` 및 `01111111`, (iii) 두 지수 무한족 $0^k u 011$ 및 $1^k u$($\forall u \in \{0, 1\}^m$), (iv) **두 양의 엔트로피 무한 정규언어** — 모든 `1`-런 $\ge 9$인 전체 주기 단어 및 모든 `0`-런 $\ge 16$ · `1`-런 $\in \{1, 2\} \cup [9, \infty)$인 전체 주기 단어(특히 모든 No-`11` 단어 $0^{k_0}1\cdots 0^{k_{s-1}}1,\; k_i \ge 16$) — 의 단일-열 주기성을 무조건적으로 제거했다. 반면 **주기-2 `01` 자체의 최종 제거**(24-규칙 제약 문자열 재작성계 $\mathcal{R}_{\mathrm{P2}}$에서 $D = 3$ 양성 대조군은 마진 $+12$로 풀렸으나, 전체 $\mathcal{R}_{\mathrm{P2}}$의 엄격 비공허 $D = 3, 4$ 상대 종료 탐색 29,601회에서는 `max(sL + sR) = 0`에 도달), 짧은 런($\le 8$인 `1`-런과 $\le 15$인 `0`-런이 섞인 소주기 $P = 2 \dots 7$ 및 일반 단어), 그리고 임의의 주기 $P$ 전체를 아우르는 완전한 Wolfram Prize #1은 여전히 미해결 문제로 엄격히 구분한다.
+  3.14–3.16절을 합쳐, 단일-`1` 및 모든 영이 아닌 좌측 유계 Rule 30의 임의 열 $x$, 임의 전주기 $T_0$에서 (i) 주기-1 전체, (ii) 예리한 주기-8 양극단 `00000011` 및 `01111111`, (iii) 두 지수 무한족 $0^k u 011$ 및 $1^k u$($\forall u \in \{0, 1\}^m$), (iv) **두 양의 엔트로피 무한 정규언어** — 모든 `1`-런 $\ge 9$인 전체 주기 단어 및 모든 `0`-런 $\ge 16$ · `1`-런 $\in \{1, 2\} \cup [9, \infty)$인 전체 주기 단어(특히 모든 No-`11` 단어 $0^{k_0}1\cdots 0^{k_{s-1}}1,\; k_i \ge 16$), 그리고 (v) **주기-2 `01`의 우측 반평면 $\Sigma_{\mathrm{right}}$ 고차 금지어 계층 · 임의 폭 $N \in \mathbb{N}$ 희소 해밍 무게($w \le 8$) 및 임의 폭·임의 무게 유계 변동($k \le 10$ 비트 반전) 무조건 제거**를 순수 Lean 4.16.0 커널에서 검증했다. 반면 임의의 무게 $w$ 및 임의의 변동 $k$ 전체를 포괄하는 **주기-2 `01`의 최종 완전 제거**($K_{\mathrm{P2}} \cap \mathbb{Z}_{\ge 0} = \emptyset$)와 임의의 주기 $P$ 전체에 대한 완전한 Wolfram Prize #1은 여전히 미해결 문제로 엄격히 구분한다.
+
+### 3.16 주기-2 (`01`) 프론티어: 우측 반평면 $\Sigma_{\mathrm{right}}$ 붕괴 법칙 및 Dimitrov–Howe식 임의-폭 희소·유계-변동 무조건 제거 (`Rule30/Period2Frontier.lean`)
+
+본 절에서는 에르되시 추측 #406($2^n$의 3진 전개에서 숫자 `2` 회피)의 최신 희소 해밍 무게 소거 기법(Dimitrov–Howe 2025)과 우측 반평면 기호 동역학 $\Sigma_{\mathrm{right}}$ 분석을 결합하여, 주기-2 `01` 핵심 장벽을 정면 돌파하는 **4대 랜드마크**를 순수 Lean 4.16.0 코어에서 전칭 증명한다.
+
+- **정리 55 (우측 반평면 $\Sigma_{\mathrm{right}}$ 고차 금지어 계층 및 `01001` 4-열 결정 잠금, `rule30_period2_01001_exact_lock`, `rule30_period2_forbid_101001`, `rule30_period2_forbid_0100101`, `rule30_period2_forbid_010010001`, `rule30_period2_sigma_right_laws`)**:
+  좌측 유계성조차 가정하지 않은 **임의의** Rule 30 시공간에서 열 $x$가 주기-2 `01`을 반복할 때, 우측 이웃 짝수 스트림 $u_m = C_{x+1}(T_0 + 2m)$는 정리 46의 `11`, `00000`을 넘어 다음 법칙을 무조건 만족한다:
+  1. **`01001` 정확 4-열 잠금**: `u`에 `01001`이 출현하는 즉시 우측 4개 열 `(x+1, x+2, x+3, x+4)`가 유일하게 `(true, true, true, false)`로 잠긴다.
+  2. **고차 금지어 3종 무조건 제거**: 길이 6 `101001`(너비 7), 길이 7 `0100101`(너비 6), 길이 9 `010010001`(너비 6)이 절대 출현할 수 없다(특히 간격-1 블록 `01`과 간격-2 블록 `001`의 인접 완전 차단).
+- **정리 56 (`evalZeroWall` 광원뿔 인과율 및 $O(t)$ 증분 대각선 커널 검증기, `zwBit_eq_evalZeroWall`, `zwBit_congr_cone`, `pushDiagAux_ofFn`)**:
+  자율 영-벽 진화 `zwBit f t 0`는 오직 초기 비트 `f 0 .. f t`에만 의존함을 구성적으로 증명하고, 새 비트 추가 시 $O(t)$ 선형 시간으로 경계 비트를 갱신하는 2-대각선 증분 검증 엔진(`pushDiagAux`, `checkConstTail`)의 완전 건전성을 `native_decide` 없이 증명한다.
+- **정리 57 (Dimitrov–Howe식 임의-폭 해밍 무게 $w \le 8$ 무조건 제거, `weight_step_sound`, `weight0_dies_by_1`–`weight8_dies_by_56`, `rule30_period2_no_sparse_weight_le_8`, `singleOne_rule30_period2_no_sparse_weight_le_8`)**:
+  광원뿔 인과율 귀납법($a_w > T_{\max}(w-1)$이면 $2^{a_w}$가 벽에 닿기 전에 이미 사망!)을 적용하여, **임의의 Rule 30 배치 `cfg`, 임의의 열 $x$, 임의의 전주기 $T_0$, 그리고 폭 $N \in \mathbb{N}$에 어떠한 상한도 없이($N = 10^{1000}$ 허용!)**, $T_0$ 시점 좌측 반평면의 해밍 무게(`1`의 총개수)가 $w \le 8$이면 주기-2 `01`이 절대 유지될 수 없음을 순수 커널 `rfl`로 증명한다(정확한 생존 시간 상한: $T_{\max}(0..8) = 1, 7, 16, 21, 28, 35, 43, 49, 56$; 보조 C++ 실험 `exp23`은 동일 원리에 $\Sigma_{\mathrm{right}}$ 길이 $\le 12$ 금지어를 결합해 $w \le 38, \; T_{\max}(38) = 267$까지 6.0초 만에 확장 검증).
+- **정리 58 (임의-폭·임의-무게 유계 변동 $k \le 10$ 비트 반전 무조건 제거, `flips_step_sound`, `flips0_dies_by_1`–`flips10_dies_by_47`, `rule30_period2_no_bounded_variation_le_10`, `singleOne_rule30_period2_no_bounded_variation_le_10`)**:
+  `1^∞`가 Rule 30 1스텝 만에 `0^∞`로 붕괴하는 성질과 접미사 반전 트릭(`invertAfter`)을 결합하여, **임의의 폭 $N \in \mathbb{N}$뿐만 아니라 임의의 해밍 무게 $w \in \mathbb{N}$(예: $w = 10^{100}$개의 `1`!)**에 대해서도 좌측 반평면의 비트 반전 횟수(`f (i+1) ≠ f i`)가 $k \le 10$(임의 길이·임의 간격의 최대 5개 `1`-블록!)이면 주기-2 `01`이 절대 유지될 수 없음을 순수 커널 `rfl`로 증명한다($T_{\max}^{\mathrm{flip}}(0..10) = 1, 7, 8, 16, 19, 21, 25, 36, 42, 43, 47$; 보조 C++ 실험 `exp21`은 $k \le 35$, 최대 18개 `1`-블록까지 1.1초 만에 확장 검증).

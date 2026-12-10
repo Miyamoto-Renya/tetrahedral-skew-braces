@@ -1,6 +1,6 @@
 # Architecture & Verification Guide
 
-본 저장소는 Mathlib을 전혀 사용하지 않는 **순수 Lean 4.16.0 코어** 형식화 프로젝트로, 19개 핵심 모듈을 **4개의 독립 수학적 기둥(Pillar)**과 4개의 기둥별 진입점(barrel) 모듈로 계층화하여 관리합니다.
+본 저장소는 Mathlib을 전혀 사용하지 않는 **순수 Lean 4.16.0 코어** 형식화 프로젝트로, 20개 핵심 모듈을 **4개의 독립 수학적 기둥(Pillar)**과 4개의 기둥별 진입점(barrel) 모듈로 계층화하여 관리합니다.
 
 ## 1. 모듈 의존성 그래프 (DAG)
 
@@ -48,6 +48,9 @@ flowchart TD
     R0[Rule30.Core] --> R2[Rule30.Aperiodicity]
     R1[Rule30.Boundary] --> R2
     R2 --> R3[Rule30.Arctic]
+    R0 --> R4[Rule30.Period2Frontier]
+    R1 --> R4
+    R2 --> R4
   end
 
   S3 --> R1

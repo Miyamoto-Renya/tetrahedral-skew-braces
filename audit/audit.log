@@ -374,3 +374,53 @@
  Quot.sound]
 'TetrahedralSkewBraces.Rule30Arctic.singleOne_rule30_period8_01111111_aperiodic' depends on axioms: [propext,
  Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.evalCA_rightTwoStep' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_01001_exact_lock' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_forbid_0100101' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_forbid_010010001' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_forbid_101001' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_sigma_right_laws' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.zwBit_eq_evalZeroWall' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.zwBit_congr_cone' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.zwBit_boundary_congr' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.period2_implies_IsPeriod2Survivor' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.violatesBy_mono' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.violatesBy_not_survivor' does not depend on any axioms
+'TetrahedralSkewBraces.Rule30Period2Frontier.violatesBy_congr' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.pushDiagAux_ofFn' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.hasAtMostOnes_congr' does not depend on any axioms
+'TetrahedralSkewBraces.Rule30Period2Frontier.hasAtMostOnes_mono_le' does not depend on any axioms
+'TetrahedralSkewBraces.Rule30Period2Frontier.hasAtMostOnes_peel_true' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.hasAtMostOnes_split' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight_step_sound' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight0_dies_by_1' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight1_dies_by_7' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight2_dies_by_16' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight3_dies_by_21' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight4_dies_by_28' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight5_dies_by_35' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight6_dies_by_43' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight7_dies_by_49' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.weight8_dies_by_56' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_no_sparse_weight_le_8' depends on axioms: [propext,
+ Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips_step_sound' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips0_dies_by_1' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips1_dies_by_7' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips2_dies_by_8' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips3_dies_by_16' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips4_dies_by_19' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips5_dies_by_21' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips6_dies_by_25' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips7_dies_by_36' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips8_dies_by_42' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips9_dies_by_43' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.flips10_dies_by_47' depends on axioms: [propext, Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.rule30_period2_no_bounded_variation_le_10' depends on axioms: [propext,
+ Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.singleOne_rule30_period2_sigma_right_laws' depends on axioms: [propext,
+ Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.singleOne_rule30_period2_no_sparse_weight_le_8' depends on axioms: [propext,
+ Quot.sound]
+'TetrahedralSkewBraces.Rule30Period2Frontier.singleOne_rule30_period2_no_bounded_variation_le_10' depends on axioms: [propext,
+ Quot.sound]

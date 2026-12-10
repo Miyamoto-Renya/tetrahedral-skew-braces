@@ -40,7 +40,7 @@ pillars = [
     ("Braces",     ["Basic", "UpperTriangularTower", "TetrahedronMap", "TwoStepFamily", "Models"], "audit/AuditBraces.lean"),
     ("Topology4D", ["SurfaceInvariants", "SurfaceWitnesses"], "audit/AuditTopology4D.lean"),
     ("SpinorNOF",  ["SuperAlgebra", "A5Witnesses", "HigherNOF", "HigherA5Witnesses", "GaugeNOF", "A5NonCSWitnesses", "AverageNOF", "A5AverageWitnesses"], "audit/AuditSpinorNOF.lean"),
-    ("Rule30",     ["Core", "Boundary", "Aperiodicity", "Arctic"], "audit/AuditRule30.lean"),
+    ("Rule30",     ["Core", "Boundary", "Aperiodicity", "Arctic", "Period2Frontier"], "audit/AuditRule30.lean"),
 ]
 
 print(f"{'Pillar':<12} {'Mods':>4} {'Lines':>7} {'Public':>7} {'Private':>8} {'Total':>7} {'Inst':>5} {'Audited':>8}")

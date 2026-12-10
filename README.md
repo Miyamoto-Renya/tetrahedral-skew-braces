@@ -9,8 +9,8 @@
 | **1. Braces** | `TetrahedralSkewBraces/Braces/` | 비가환 테트라헤드랄 스큐 브레이스, 행렬-독립 상삼각 탑 $\mathcal{G}_n(B)$, 자몰로치코프 사면체 방정식 $\Phi, \Psi, \Theta_{k,m}$ | 5 | 4,666 | 270 / 301 | 15 | 53 | [01-braces-and-4d-topology.md](docs/01-braces-and-4d-topology.md) |
 | **2. Topology4D** | `TetrahedralSkewBraces/Topology4D/` | 비가환 사면체 바이크완들(육중 동치), 보편 3-코사이클, $H_3(\mathbb{F}_3)$ 오엽 매듭 2-토러스 4D 비가역성 · 삼중점 장애 | 2 | 4,823 | 115 / 328 | 7 | 21 | [01-braces-and-4d-topology.md](docs/01-braces-and-4d-topology.md) |
 | **3. SpinorNOF** | `TetrahedralSkewBraces/SpinorNOF/` | 3+1D 보손–스피너 초-대수, 비선형 DAG 홀수-스핀 등뼈, $Q_4$ 대 $A_5$ 전칭 $\forall k \ge 2$ Gowers-$U^k$ 상전이, 비-코시–슈바르츠 구멍-장애 · $+k$-증폭 · 전역 $\ell_k$-평균 · 비유계 $\ell_0$-희소성 | 8 | 10,876 | 386 / 507 | 3 | 158 | [02-spinor-nof-and-non-cs.md](docs/02-spinor-nof-and-non-cs.md) |
-| **4. Rule30** | `TetrahedralSkewBraces/Rule30/` | Wolfram Rule 30 우/좌 대각선 주기성 · 전칭 $\forall k \ge 2$ NOF 지수 경계, 영-벽/일-벽 9-스텝 쌍대 결정화, `011`·`0^{10}1` 반-진공, 양의 엔트로피 무한 정규언어 2종 & 주기-8 양극단 제거, 1D/비가환 No-Go 대 최초의 비자명 $3 \times 3$ Arctic 행렬 증인 | 4 | 5,672 | 103 / 194 | 0 | 100 | [03-rule30-aperiodicity.md](docs/03-rule30-aperiodicity.md) |
-| **합계** | **4개 기둥 + 진입점 5개** | **100% 커널 검증 완료** | **19** | **26,037** | **874 / 1,330** | **25** | **332** | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| **4. Rule30** | `TetrahedralSkewBraces/Rule30/` | Wolfram Rule 30 우/좌 대각선 주기성 · 전칭 $\forall k \ge 2$ NOF 지수 경계, 영-벽/일-벽 9-스텝 쌍대 결정화, `011`·`0^{10}1` 반-진공, 양의 엔트로피 무한 정규언어 2종 & 주기-8 양극단 제거, 1D/비가환 No-Go 대 최초의 비자명 $3 \times 3$ Arctic 행렬 증인, **주기-2 `01` 우측 반평면 $\Sigma_{\mathrm{right}}$ 고차 금지어 계층 · 임의-폭 희소 해밍 무게($w \le 8$) 및 임의-폭·임의-무게 유계 변동($k \le 10$ 비트 반전) 무조건 제거** | 5 | 7,420 | 148 / 268 | 0 | 145 | [03-rule30-aperiodicity.md](docs/03-rule30-aperiodicity.md) |
+| **합계** | **4개 기둥 + 진입점 5개** | **100% 커널 검증 완료** | **20** | **27,785** | **919 / 1,404** | **25** | **377** | [ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 
 ## 빠른 빌드 및 원클릭 검증
 
@@ -51,6 +51,7 @@ lake env lean audit/AuditRule30.lean
 - `Rule30/Boundary.lean`: 단일-`1` Rule 30의 **모든** 우측 대각선 2-거듭제곱 주기성($O(1)$ 지름길), 좌측 반평면 시공간 쌍대성, 전사성 대 비단사성, 최좌측 선형 분리 및 $t=1$ 붕괴 대 전칭 $\forall k \ge 2$ NOF / Gowers-$U^k$ 지수 하한 및 Rule 90 상전이.
 - `Rule30/Aperiodicity.lean`: 보편 인접 2열(서로 다른 주기) 불가능성, 주기-1 무조건 제거, 9-스텝 영-벽 결정화 및 임의-폭 성장, `011` 반-진공 & 임의 $2^m$개 단어 $0^k u 011$ 지수 제거, 주기-8 `00000011` 사건의 지평선 제거, 주기-2 자율 영-벽 디커플링 · 6열 $\mathbb{F}_2$-선형 붕괴, $0^k 11$ 위상 잠금, 비가환 너비-2 보존 법칙 No-Go.
 - `Rule30/Arctic.lean`: 비소거 Arctic(Max-Plus) 반환 & 보편 스펙트럼 수축, 시딩 없는 너비-5 9-스텝 일-벽 결정화 & 쌍대 성장, `011` 없는 $1^k u$ 지수 제거, **양의 엔트로피 무한 정규언어 2종**(모든 `1`-런 $\ge 9$ 전체; `0^{10}1` 반-진공을 통한 모든 `0`-런 $\ge 16$ · No-`11` / `{1,2,≥9}` 전체), 주기-8 `01111111` 사건의 지평선 제거, 1D Arctic No-Go 대 **최초의 비자명 전-유한 $3 \times 3$ Arctic 행렬 증인**, 모든 $d \in \mathbb{N}$ 좌측 대각선 삼각 리셋 궁극 주기성.
+- `Rule30/Period2Frontier.lean`: 주기-2 `01`의 우측 반평면 $\Sigma_{\mathrm{right}}$ 고차 금지어 계층(`01001` 4-열 유일 결정 잠금, `101001` · `0100101` · `010010001` 무조건 제거), `evalZeroWall` 광원뿔 인과율 및 $O(t)$ 증분 2-대각선 커널 검증기, **Dimitrov–Howe(2025)식 임의-폭 $N \in \mathbb{N}$ 해밍 무게 $w \le 8$ 무조건 제거**, 그리고 **`1^∞ → 0^∞` 붕괴 + 접미사 반전 귀납법을 통한 임의-폭 $N \in \mathbb{N}$·임의-무게 $w \in \mathbb{N}$ 유계 변동($k \le 10$ 비트 반전, 최대 5개 임의 길이 `1`-블록) 무조건 제거**.
 
 ## 문서 및 감사 로그
 
@@ -58,4 +59,4 @@ lake env lean audit/AuditRule30.lean
 - [이론 문서 1: 테트라헤드랄 스큐 브레이스 & 4D 매듭 곡면](docs/01-braces-and-4d-topology.md)
 - [이론 문서 2: 3+1D 스피너 초-대수, 고차 NOF & 비-코시–슈바르츠 이론](docs/02-spinor-nof-and-non-cs.md)
 - [이론 문서 3: Wolfram Rule 30 경계, 단일-열 비주기성 & Arctic 행렬 이론](docs/03-rule30-aperiodicity.md)
-- [커널 공리 감사 로그](audit/audit.log) (332 / 332 CLEAN)
+- [커널 공리 감사 로그](audit/audit.log) (377 / 377 CLEAN)
